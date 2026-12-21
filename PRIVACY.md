@@ -1,8 +1,8 @@
 # Ridovane Privacy Policy
 
 **Effective date:** [DATE, e.g. 22 December 2026]
-**Publisher:** [YOUR NAME OR COMPANY]
-**Contact:** [YOUR EMAIL ADDRESS]
+**Publisher:** Aurocode
+**Contact:** support@aurocode.in
 
 > Before you publish this page: replace the three bracketed items above, then delete this note.
 
@@ -54,4 +54,4 @@ If the app ever starts to send data off your device, we will update this policy 
 
 ## Contact
 
-Questions about this policy: [YOUR EMAIL ADDRESS]
+Questions about this policy: support@aurocode.in
