@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ridovane: GPS Bike Speedometer with Ride Badges</title>
 <meta name="description" content="Ridovane is a GPS bike speedometer that records your rides and turns each one into a shareable badge. No account, no ads. Your rides stay on your phone.">
@@ -150,5 +151,29 @@
   </div>
 </footer>
 
+<script>
+(function(){
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hd=document.querySelector('header');
+  function sc(){hd.classList.toggle('scrolled',scrollY>8)}
+  addEventListener('scroll',sc,{passive:true});sc();
+  var sel='section .head,.feature .text,.feature .shot,.checks li,.band .wrap>p,.final .wrap>*,.faq details';
+  var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return !e.closest('.hero')});
+  els.forEach(function(e,i){e.classList.add('reveal');e.style.setProperty('--d',((i%4)*0.08)+'s')});
+  if(rm||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});}
+  else{
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(e){io.observe(e)});
+  }
+  if(!rm){
+    document.querySelectorAll('.stats b').forEach(function(b){
+      var n=parseInt(b.textContent,10);if(!n)return;var t0=null;b.textContent='0';
+      function f(t){if(!t0)t0=t;var p=Math.min((t-t0-700)/1100,1);if(p<0){requestAnimationFrame(f);return}
+        b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}
+      requestAnimationFrame(f);
+    });
+  }
+})();
+</script>
 </body>
 </html>
