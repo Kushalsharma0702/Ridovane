@@ -1,0 +1,76 @@
+{
+  "expo": {
+    "name": "Ridovane",
+    "slug": "ridovane",
+    "scheme": "ridovane",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.aurocode.Ridovane",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Ridovane uses your location to calculate ride speed and distance while you ride.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Ridovane needs background location to keep recording your ride when the screen is locked or you switch apps.",
+        "UIBackgroundModes": [
+          "location"
+        ]
+      }
+    },
+    "android": {
+      "package": "com.aurocode.Ridovane",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0B0D10"
+      },
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow Ridovane to measure your speed and distance during a ride.",
+          "locationAlwaysAndWhenInUsePermission": "Allow Ridovane to keep recording your ride when the app is in the background.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true,
+          "androidForegroundServiceIcon": "./assets/location-icon.png"
+        }
+      ],
+      "expo-sqlite",
+      "expo-sharing",
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Ridovane saves your ride badges to your photo library when you ask it to.",
+          "savePhotosPermission": "Ridovane saves your ride badges to your photo library when you ask it to.",
+          "granularPermissions": []
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0B0D10",
+          "image": "./assets/icon.png",
+          "imageWidth": 180
+        }
+      ]
+    ],
+    "icon": "./assets/icon.png",
+    "backgroundColor": "#0B0D10"
+  }
+}
